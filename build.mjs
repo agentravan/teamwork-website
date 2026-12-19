@@ -511,7 +511,7 @@ const pages = [
 <button class="btn solid" type="submit">Build my demo</button>
 </form>
 <div id="md-wait" hidden>
-<div class="status" id="md-status" role="status" aria-live="polite"><span class="lgBox sm" aria-hidden="true">${LOGO_SVG.replace('class="lg"', 'class="lg loop"')}</span><div><h2 id="md-h">Please wait, your demo is being built</h2><p id="md-p">This takes up to a minute. Play a game while you wait.</p></div><a id="md-open" class="btn solid" href="#" target="_blank" rel="noopener" hidden>Open my demo</a></div>
+<div class="status" id="md-status" role="status" aria-live="polite"><span class="lgBox sm" aria-hidden="true">${LOGO_SVG.replace('class="lg"', 'class="lg loop"')}</span><div><h2 id="md-h">Please wait, your demo is being built</h2><p id="md-p">This takes up to a minute. Play a game while you wait.</p></div><a id="md-open" class="btn solid" href="#" target="_blank" rel="noopener" hidden>Open my demo</a><a id="md-site" class="btn ghost" href="#" target="_blank" rel="noopener" hidden>Open full website + online ordering</a></div>
 <div class="games">
 <div class="tabs" role="tablist" aria-label="Games"><button type="button" role="tab" id="tab-ttt" aria-selected="true">Tic-tac-toe</button><button type="button" role="tab" id="tab-snake" aria-selected="false">Snake</button><button type="button" role="tab" id="tab-race" aria-selected="false">Racing</button></div>
 <div id="g-ttt" class="game"><div class="gbar"><span>You <b id="ttt-you">0</b></span><span>Draws <b id="ttt-draw">0</b></span><span>Computer <b id="ttt-cpu">0</b></span></div><div id="ttt-grid" class="ttt"></div><p class="gmsg" id="ttt-msg" aria-live="polite"></p><button type="button" class="btn ghost sm" id="ttt-new">New game</button></div>
@@ -533,7 +533,7 @@ var st=document.getElementById("md-status"),h=document.getElementById("md-h"),p=
 fetch("${DEMO_API}",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({niche:n,name:name,city:document.getElementById("md-city").value,phone:document.getElementById("md-phone").value,website:document.getElementById("md-web").value})})
 .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
 .then(function(x){if(!x.ok||!x.j.url)throw new Error(x.j.error||"Something went wrong. Please try again.");
-st.classList.add("ready");h.textContent="Your demo is ready";p.textContent="Click the button to open it. You can keep playing, the demo will wait.";o.href=x.j.url;o.hidden=false;o.focus();st.scrollIntoView({behavior:"smooth",block:"center"})})
+st.classList.add("ready");h.textContent="Your demo is ready";p.textContent="Click the button to open it. You can keep playing, the demo will wait.";o.href=x.j.url;o.hidden=false;var ws=document.getElementById("md-site");if(x.j.url.indexOf("/demo/")>-1){ws.href=x.j.url.replace("/demo/","/site/");ws.hidden=false}o.focus();st.scrollIntoView({behavior:"smooth",block:"center"})})
 .catch(function(er){st.classList.add("failed");h.textContent="We could not build the demo";p.textContent=er.message;o.textContent="Ask us on WhatsApp";o.href="https://wa.me/${WA}?text="+encodeURIComponent("Hi Team Work, please make a demo for my business: "+name+" ("+n+")");o.hidden=false})
 })})();`,
   },
